@@ -16,7 +16,7 @@
 * index on `band, unique: true`
 * index on `session_token, unique: true`
 
-## `album`
+## `albums`
 **column name** | **data type** | **details**
 --- | --- | ---
 `id` | integer | not null, primary key
@@ -29,9 +29,49 @@
 `price` | integer | optional
 `tags` | array | optional
 `description` | text | optional
-`album_credits | array | optional
+`album_credits | array or text | optional
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
 * band_id references users
+
+## `tracks`
+**column name** | **data type** | **details**
+--- | --- | ---
+`title` | string | not null, unique to album
+`link` | url | not null
+`duration` | integer (seconds) | not null
+`ablum_id` | integer | not null
+`created_at` | datetime | not null
+`updated_at` | datetime | not null
+
+## `comments`
+(comments on albums)
+**column name** | **data type** | **details**
+--- | --- | ---
+`album_id` | integer | not null
+`user_id` | integer | not null
+`body` | text | not null
+`created_at` | datetime | not null
+`updated_at` | datetime | not null
+
+## `collection`
+(joins table, users to albums)
+**column name** | **data type** | **details**
+--- | --- | ---
+`user_id` | integer | not null
+`album_id` | integer | not null
+`created_at` | datetime | not null
+`updated_at` | datetime | not null
+
+## `following`
+(joins table, users to users)
+**column name** | **data type** | **details**
+--- | --- | ---
+`follower_id` | integer | not null
+`followed_id` | integer | not null
+`created_at` | datetime | not null
+`updated_at` | datetime | not null
+
+* follower_id and followed_id references users
 
