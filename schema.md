@@ -78,3 +78,5 @@
 
 * follower_id and followed_id references users
 
+---------------------------
+
