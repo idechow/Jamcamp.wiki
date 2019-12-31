@@ -33,3 +33,5 @@
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
+* band_id references users
+
