@@ -66,6 +66,8 @@
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
+* likely there would also be a purchased or not purchased boolean
+
 ## `following`
 (joins table, users to users)
 
@@ -77,6 +79,3 @@
 `updated_at` | datetime | not null
 
 * follower_id and followed_id references users
-
----------------------------
-
