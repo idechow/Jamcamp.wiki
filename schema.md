@@ -1,6 +1,6 @@
 # Database Schema
 ## `users`
-**column name** | **data type** | **details**
+**column name** | **data type** | _____________**details**_____________
 --- | --- | ---
 `id` | integer | not null, primary key
 `username` | string | not null, indexed, unique
