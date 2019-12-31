@@ -47,6 +47,7 @@
 
 ## `comments`
 (comments on albums)
+
 **column name** | **data type** | **details**
 --- | --- | ---
 `album_id` | integer | not null
@@ -57,6 +58,7 @@
 
 ## `collection`
 (joins table, users to albums)
+
 **column name** | **data type** | **details**
 --- | --- | ---
 `user_id` | integer | not null
@@ -66,6 +68,7 @@
 
 ## `following`
 (joins table, users to users)
+
 **column name** | **data type** | **details**
 --- | --- | ---
 `follower_id` | integer | not null
