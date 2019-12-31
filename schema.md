@@ -38,6 +38,7 @@
 ## `tracks`
 **column name** | **data type** | **details**
 --- | --- | ---
+`id` | integer | not null, primary key
 `title` | string | not null, unique to album
 `link` | url | not null
 `duration` | integer (seconds) | not null
@@ -50,6 +51,7 @@
 
 **column name** | **data type** | **details**
 --- | --- | ---
+`id` | integer | not null, primary key
 `album_id` | integer | not null
 `user_id` | integer | not null
 `body` | text | not null
@@ -61,6 +63,7 @@
 
 **column name** | **data type** | **details**
 --- | --- | ---
+`id` | integer | not null, primary key
 `user_id` | integer | not null
 `album_id` | integer | not null
 `created_at` | datetime | not null
@@ -73,6 +76,7 @@
 
 **column name** | **data type** | **details**
 --- | --- | ---
+`id` | integer | not null, primary key
 `follower_id` | integer | not null
 `followed_id` | integer | not null
 `created_at` | datetime | not null
