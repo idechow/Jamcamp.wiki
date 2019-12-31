@@ -29,7 +29,7 @@
 `price` | integer | optional
 `tags` | array | optional
 `description` | text | optional
-`album_credits | array or text | optional
+`album_credits` | array or text | optional
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
