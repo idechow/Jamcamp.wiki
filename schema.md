@@ -20,7 +20,7 @@
 **column name** | **data type** | **details**
 --- | --- | ---
 `id` | integer | not null, primary key
-`band_id` | integer | optional or not null (haven't decided)
+`band_id` | integer | optional or not null (haven't decided), indexed, foreign key
 `artist` | string | not null
 `album` | string | not null
 `release_date` | string | not null
@@ -33,7 +33,8 @@
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
-* band_id references users
+* index on `band_id`
+* `band_id` references `users`
 
 ## `tracks`
 **column name** | **data type** | **details**
@@ -42,9 +43,12 @@
 `title` | string | not null, unique to album
 `link` | url | not null
 `duration` | integer (seconds) | not null
-`ablum_id` | integer | not null
+`ablum_id` | integer | not null, indexed, foreign key
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
+
+* index on `album_id`
+* `album_id` references `albums`
 
 ## `comments`
 (comments on albums)
@@ -52,11 +56,16 @@
 **column name** | **data type** | **details**
 --- | --- | ---
 `id` | integer | not null, primary key
-`album_id` | integer | not null
-`user_id` | integer | not null
+`album_id` | integer | not null, indexed, foreign key
+`user_id` | integer | not null, indexed, foreign key
 `body` | text | not null
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
+
+* `album_id` references `albums`
+* `user_id` references `users`
+* index on `album_id`
+* index on `user_id`
 
 ## `collection`
 (joins table, users to albums)
@@ -64,11 +73,14 @@
 **column name** | **data type** | **details**
 --- | --- | ---
 `id` | integer | not null, primary key
-`user_id` | integer | not null
-`album_id` | integer | not null
+`user_id` | integer | not null, indexed, foreign key
+`album_id` | integer | not null, indexed, foreign key
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
+* `album_id` references `albums`
+* `user_id` references `users`
+* index on [:album_id, :user_id], unique: true
 * likely there would also be a purchased or not purchased boolean
 
 ## `following`
@@ -77,9 +89,12 @@
 **column name** | **data type** | **details**
 --- | --- | ---
 `id` | integer | not null, primary key
-`follower_id` | integer | not null
-`followed_id` | integer | not null
+`follower_id` | integer | not null, indexed, foreign key
+`followed_id` | integer | not null, indexed, foreign key
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
+* `follower_id` references `users`
+* `followed_id` references `users`
+* index on [:followed_id, :follower_id], unique: true
 * follower_id and followed_id references users
