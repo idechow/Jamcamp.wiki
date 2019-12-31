@@ -47,7 +47,7 @@
 `created_at` | datetime | not null
 `updated_at` | datetime | not null
 
-* index on `album_id`
+* index on [:album_id, :title_id], unique: true
 * `album_id` references `albums`
 
 ## `comments`
