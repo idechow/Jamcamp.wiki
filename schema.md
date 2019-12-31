@@ -80,7 +80,7 @@
 
 * `album_id` references `albums`
 * `user_id` references `users`
-* index on [:album_id, :user_id], unique: true
+* index on `[:album_id, :user_id], unique: true`
 * likely there would also be a purchased or not purchased boolean
 
 ## `following`
@@ -96,5 +96,4 @@
 
 * `follower_id` references `users`
 * `followed_id` references `users`
-* index on [:followed_id, :follower_id], unique: true
-* follower_id and followed_id references users
+* index on `[:followed_id, :follower_id], unique: true`
