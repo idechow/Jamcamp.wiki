@@ -7,3 +7,17 @@
 ## API Endpoints
 
 ### `users`
+
+### `session`
+
+### `albums`
+
+### `tracks`
+
+### `collection`
+
+### `followed`
+
+### `purchased`
+
+### `comments`
