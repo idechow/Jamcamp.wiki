@@ -2,5 +2,5 @@
 
 Our components are organized as follows:
 * Root
-* * App
-* * * NavBar
+ * App
+  * NavBar
